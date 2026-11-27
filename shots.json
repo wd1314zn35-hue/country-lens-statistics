@@ -1,5 +1,26 @@
 [
-  { "file": "1-recipes.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-recipe.jpg", "path": "#/recipe/lemon-chickpea-pasta", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "3-recipe-phone.jpg", "path": "#/recipe/black-bean-tacos", "viewport": { "width": 390, "height": 844 } }
+  {
+    "file": "1-japan-life.jpg",
+    "path": "#JPN/life/profile",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  {
+    "file": "2-germany-spending.jpg",
+    "path": "#DEU/health/compare",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  {
+    "file": "3-india-income.jpg",
+    "path": "#IND/gdp/profile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
 ]

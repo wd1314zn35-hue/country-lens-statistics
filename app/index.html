@@ -1,15 +1,42 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Country Lens — 2023 national statistics</title>
-<style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18344a;background:#f4f7f5;line-height:1.45}*{box-sizing:border-box}body{margin:0}.shell{max-width:1260px;margin:auto;padding:28px 28px 56px}header{display:flex;justify-content:space-between;gap:24px;margin-bottom:28px}.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:#147d69;font-size:12px;font-weight:800}h1{font-size:clamp(2rem,1rem + 3vw,4rem);line-height:1.05;letter-spacing:-.06em;margin:8px 0 10px;max-width:700px}.lede{max-width:650px;color:#4b6573;margin:0;font-size:1.05rem}.pill{background:#fff;border:1px solid #d8e3de;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;color:#35605e;height:max-content}.control,.card{background:#fff;border:1px solid #d8e3de;border-radius:18px;box-shadow:0 8px 24px #18344a0b}.control{padding:18px 20px;display:flex;gap:14px;align-items:end;margin-bottom:18px}label{display:grid;gap:6px;color:#58716f;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}select,button{font:inherit;border-radius:10px;border:1px solid #bfd0ca;background:#fff;padding:10px 12px;color:#18344a}button{cursor:pointer;font-weight:800}button[aria-pressed=true]{background:#18344a;color:#fff}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card{padding:18px}.card small{display:block;color:#6c8282;font-weight:700;margin-bottom:10px}.value{font-size:clamp(1.3rem,1rem + 1.4vw,2.25rem);font-weight:900;letter-spacing:-.045em}.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}.panel h2{margin:0 0 4px;font-size:1.1rem}.muted{color:#6c8282;font-size:.9rem;margin:0 0 16px}.chart{height:280px;display:grid;align-content:end;grid-template-columns:repeat(8,1fr);gap:10px;padding:12px 4px 28px;border-bottom:1px solid #bfd0ca}.bar-wrap{height:100%;display:flex;align-items:end;justify-content:center;position:relative}.bar{width:70%;max-width:45px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#f3a86b,#e75c4c);min-height:3px}.bar-label{position:absolute;bottom:-24px;font-size:11px;font-weight:800;color:#5b7370}.bar-value{position:absolute;top:-20px;font-size:10px;color:#5b7370}.table-wrap{overflow:auto;max-height:370px;border:1px solid #d8e3de;border-radius:12px;container-type:inline-size}table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;font-size:.9rem}th,td{text-align:right;padding:11px 12px;border-bottom:1px solid #e4ece8;white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}thead{position:sticky;top:0;z-index:2;background:#edf5f1}thead th{color:#43645f;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.source-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.source-list a{color:#147d69;text-decoration:none;font-weight:700}footer{margin-top:24px;color:#6c8282;font-size:.85rem}@container (width < 720px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.shell{padding:20px 16px}header{display:block}.pill{display:inline-block;margin-top:18px}}@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.card{padding:14px}.value{font-size:1.35rem}}
-</style></head>
-<body><main class="shell"><header><div><div class="eyebrow">Country Lens / 2023 snapshot</div><h1>See the shape of a country before you compare it.</h1><p class="lede">An offline-first view of population, prosperity, longevity and health spending — with the source trail beside every number.</p></div><div class="pill">● Offline data / World Bank</div></header>
-<section class="control"><label>Focus country<select id="country"></select></label><div><button id="compare" type="button" aria-pressed="true">Compare all</button> <button id="reset" type="button">Reset</button></div></section>
-<section class="metrics" aria-label="Selected country metrics"><article class="card"><small>Population</small><div id="population" class="value">—</div></article><article class="card"><small>GDP per person</small><div id="gdp" class="value">—</div></article><article class="card"><small>Life expectancy</small><div id="life" class="value">—</div></article><article class="card"><small>Health spending</small><div id="health" class="value">—</div></article></section>
-<section class="grid"><article class="card panel"><h2>GDP per person</h2><p class="muted">Current US$ · 2023 · top eight shown</p><div id="chart" class="chart" role="img" aria-label="GDP per person comparison chart"></div></article><article class="card panel"><h2>Country table</h2><p class="muted">Select a country to update the cards. Scroll to compare all figures.</p><div class="table-wrap" role="region" aria-label="Country statistics table" tabindex="0"><table><caption>Country statistics, 2023</caption><thead><tr><th scope="col">Country</th><th scope="col">Population</th><th scope="col">GDP / person</th><th scope="col">Life years</th><th scope="col">Health % GDP</th></tr></thead><tbody id="rows"></tbody></table></div></article></section>
-<section class="card" style="margin-top:18px"><h2>Source trail</h2><p class="muted">Fixed 2023 observations fetched 27 Nov 2026. Runtime makes no network requests.</p><ul class="source-list"><li><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">Population, total</a></li><li><a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD">GDP per capita, current US$</a></li><li><a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN">Life expectancy at birth</a></li><li><a href="https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS">Current health expenditure (% GDP)</a></li></ul></section><footer>Static draft. No external images, fonts or runtime dependencies.</footer></main>
-<script src="data.js"></script><script>
-const country=document.querySelector('#country'),rows=document.querySelector('#rows'),chart=document.querySelector('#chart'),compare=document.querySelector('#compare'),reset=document.querySelector('#reset');const fmt=new Intl.NumberFormat('en-US'),usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),one=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});let compareMode=true;DATA.forEach(d=>country.add(new Option(d.country,d.iso3)));country.value='WLD';
-function get(){return DATA.find(d=>d.iso3===country.value)||DATA[0]}function paint(){const d=get();document.querySelector('#population').textContent=fmt.format(d.population);document.querySelector('#gdp').textContent=usd.format(d.gdp);document.querySelector('#life').textContent=one.format(d.life)+' yrs';document.querySelector('#health').textContent=one.format(d.health)+'%';const visible=compareMode?DATA:DATA.filter(x=>x.iso3===d.iso3);rows.innerHTML=visible.map(x=>'<tr><th scope="row">'+x.country+'</th><td>'+fmt.format(x.population)+'</td><td>'+usd.format(x.gdp)+'</td><td>'+one.format(x.life)+'</td><td>'+one.format(x.health)+'%</td></tr>').join('');draw()}function draw(){const values=DATA.filter(d=>d.iso3!=='WLD').sort((a,b)=>b.gdp-a.gdp).slice(0,8),max=Math.max(...values.map(d=>d.gdp));chart.innerHTML=values.map(d=>'<div class="bar-wrap"><span class="bar-value">'+usd.format(d.gdp)+'</span><span class="bar" style="height:'+Math.max(4,d.gdp/max*100)+'%"></span><span class="bar-label">'+d.iso3+'</span></div>').join('')}country.addEventListener('change',paint);reset.addEventListener('click',()=>{country.value='WLD';compareMode=true;compare.setAttribute('aria-pressed','true');compare.textContent='Compare all';paint()});compare.addEventListener('click',()=>{compareMode=!compareMode;compare.setAttribute('aria-pressed',String(compareMode));compare.textContent=compareMode?'Focus selected':'Compare all';paint()});paint();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Country Lens | World Development Indicators</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="series.js"></script>
+  <script defer src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#profile">Skip to indicator explorer</a>
+<header class="mast"><a href="#JPN/life/profile" class="brand">Country Lens</a><nav aria-label="Sections"><a data-section="profile" href="#JPN/life/profile">Profile</a><a data-section="compare" href="#JPN/life/compare">Compare</a><a data-section="sources" href="#JPN/life/sources">Sources</a></nav></header>
+<main>
+  <section class="intro" aria-labelledby="country-name">
+    <div><p class="kicker">WORLD DEVELOPMENT INDICATORS <span> / </span> 2000–2023</p><h1 id="country-name">Country profile</h1><p id="headline"></p></div>
+    <label class="picker">Change profile<select id="country"></select></label>
+  </section>
+  <section id="profile" tabindex="-1" aria-label="Indicator explorer">
+    <div class="section-heading"><h2>Four measures of development</h2><span>2023 snapshot</span></div>
+    <div id="cards" class="cards"></div>
+    <section class="plot" aria-labelledby="plot-name">
+      <div class="plot-head"><div><p class="kicker">TREND / 24 YEARS</p><h2 id="plot-name">Indicator trend</h2></div><div class="legend" id="legend"></div></div>
+      <div id="figure"></div>
+      <p id="unit" class="note"></p>
+    </section>
+  </section>
+  <section id="compare" aria-labelledby="compare-title">
+    <div class="section-heading"><h2 id="compare-title">Compare the eight countries</h2><span>2023</span></div>
+    <div class="compare-grid"><div id="ranking"></div><article class="reading"><h3>Reading the figures</h3><p id="definition"></p><a id="export" download>Download this indicator as CSV</a></article></div>
+  </section>
+  <section id="sources" aria-labelledby="source-title">
+    <div class="section-heading"><h2 id="source-title">Data and methods</h2><span>World Bank · WDI</span></div>
+    <p>Eight selected countries and the published world aggregate. Annual values cover 2000–2023. Displayed figures are rounded. The CSV retains the published numeric precision.</p>
+    <ul id="sources-list"></ul>
+    <details><summary>Annual data for this profile</summary><div class="table-wrap"><table><caption id="caption"></caption><thead><tr><th scope="col">Year</th><th scope="col">Selected profile</th><th scope="col">World</th></tr></thead><tbody id="annual"></tbody></table></div></details>
+  </section>
+</main>
+<footer>Country Lens <span>World Bank open data · retrieved 27 November 2026</span></footer>
+</body>
+</html>
